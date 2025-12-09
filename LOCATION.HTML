@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Location to Google Form</title>
+</head>
+<body>
+
+<h2>Please wait... Detecting your location</h2>
+
+<script>
+  // STEP 1: Browser se location permission lena
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(success, error);
+  } else {
+    alert("Your device does not support GPS.");
+  }
+
+  function success(position) {
+    var lat = position.coords.latitude;
+    var lon = position.coords.longitude;
+
+    // Lat + Long ko ek string me combine karna
+    var locationText = lat + ", " + lon;
+
+    // STEP 2: Aapka Google Form URL (entry.1883556664 = Your Currunt Location)
+    var googleFormURL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdsPmVGhRGNCWn_4lNfZPO4oORmAXYYWKVKaid1o5d2wZkbUg/viewform?" +
+      "usp=pp_url&entry.1883556664=" +
+      encodeURIComponent(locationText);
+
+    // STEP 3: Auto-redirect Google Form par
+    window.location.href = googleFormURL;
+  }
+
+  function error() {
+    alert("Unable to detect location. Please allow GPS.");
+  }
+</script>
+
+</body>
+</html>
